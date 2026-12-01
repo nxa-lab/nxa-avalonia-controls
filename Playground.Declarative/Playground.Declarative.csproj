@@ -18,12 +18,15 @@
 		<TrimmableAssembly Include="Avalonia.Themes.Default" />
 	</ItemGroup>
 	<ItemGroup>
-		<PackageReference Include="Avalonia.Desktop" Version="12.1.1" />
-		<PackageReference Include="Avalonia.Themes.Fluent" Version="12.1.1" />
-		<PackageReference Include="Avalonia.Markup.Declarative" Version="12.1.1" />
-		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
-		<PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.9" />
-		<PackageReference Include="Tmds.DBus.Protocol" Version="0.94.1" />
+		<PackageReference Include="Avalonia.Desktop" />
+		<PackageReference Include="Avalonia.Themes.Fluent" />
+		<PackageReference Include="Avalonia.Markup.Declarative" />
+		<PackageReference Include="CommunityToolkit.Mvvm" />
+		<PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+		<PackageReference Include="Tmds.DBus.Protocol" />
+	</ItemGroup>
+	<ItemGroup>
+	  <ProjectReference Include="../Nxa.Avalonia.Controls/Nxa.Avalonia.Controls.csproj" />
 	</ItemGroup>
 
 	<ItemGroup>
