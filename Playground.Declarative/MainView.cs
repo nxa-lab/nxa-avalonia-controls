@@ -1,8 +1,10 @@
+using Nxa.Avalonia.Controls;
+
 namespace Playground.Declarative;
 
 public class MainView() : ViewBase
 {
     protected override object Build()
-        => ViewFactory.Create<CounterComponent>()
+        => ViewFactory.Create<OverlayHost>()
             .Name("MainView", Scope);
 }
