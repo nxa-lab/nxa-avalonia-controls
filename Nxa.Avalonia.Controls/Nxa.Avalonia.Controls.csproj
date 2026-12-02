@@ -10,6 +10,7 @@
     <PackageReference Include="Avalonia" />
     <PackageReference Include="Avalonia.Markup.Declarative" />
     <PackageReference Include="CommunityToolkit.Mvvm" />
+    <PackageReference Include="Nxa.Avalonia.Provider" />
   </ItemGroup>
 
 </Project>

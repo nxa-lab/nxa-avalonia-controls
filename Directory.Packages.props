@@ -16,6 +16,7 @@
     <!-- Microsoft Extensions -->
     <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="10.0.9" />
     <!-- Other dependencies -->
+    <PackageVersion Include="Nxa.Avalonia.Provider" Version="0.1.2" />
     <PackageVersion Include="Tmds.DBus.Protocol" Version="0.94.1" />
   </ItemGroup>
 </Project>
