@@ -5,8 +5,9 @@ using Avalonia.Data;
 using Avalonia.LogicalTree;
 using Nxa.Avalonia.Provider;
 using Nxa.Avalonia.Controls;
+using static Nxa.Avalonia.Controls.OverlayHost;
 
-namespace MyApp.Components;
+namespace Playground.Declarative;
 
 public partial class OverlayClient() : ViewBase<OverlayClient.State>(new State())
 {
@@ -17,10 +18,13 @@ public partial class OverlayClient() : ViewBase<OverlayClient.State>(new State()
     }
     protected override void OnAttachedToLogicalTree(LogicalTreeAttachmentEventArgs e)
     {
-        base.OnAttachedToLogicalTree(e);
         // Registration of handlers
-        var overlay = this.TryFetchProvidedValue<OverlayHost.OverlayController>();
+        base.OnAttachedToLogicalTree(e);
+        var intValue = this.FetchProvidedValue<int>();
+        Console.WriteLine($"Provided Value = {intValue}");
+        var overlay = this.FetchProvidedValue<OverlayController>();
         Console.WriteLine($"Overlay Controller is Null {overlay==null}");
+
     }
     protected override void OnDetachedFromLogicalTree(LogicalTreeAttachmentEventArgs e)
     {

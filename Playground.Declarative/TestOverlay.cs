@@ -5,8 +5,9 @@ using Avalonia.Data;
 using Avalonia.LogicalTree;
 using Nxa.Avalonia.Controls;
 using Nxa.Avalonia.Provider;
+using Playground.Declarative;
 
-namespace MyApp.Components;
+namespace Playground.Declarative;
 
 public partial class TestOverlay() : ViewBase<TestOverlay.State>(new State())
 {
@@ -27,8 +28,9 @@ public partial class TestOverlay() : ViewBase<TestOverlay.State>(new State())
         // Unregister handlers
     }
     protected override object Build(State vm){
-
-        return new OverlayHost().Child(new OverlayClient());
+        var provider= new ProviderHost();
+        provider.RegisterValue(5);
+        return provider.Content(new OverlayHost(){MainContent = new OverlayClient()});
     }
 
     protected override StyleGroup? BuildStyles()

@@ -1,6 +1,6 @@
 using Avalonia.Markup.Declarative;
-using Nxa.Avalonia.Provider;
+using Nxa.Avalonia.Controls;
 
 [assembly: GenerateMarkupExtensionsForAvalonia(true)]
-// TODO remove this when 0.1.3 go live
-[assembly: GenerateMarkupExtensionsForAssembly(typeof(ProviderHost))]
+
+[assembly: GenerateMarkupExtensionsForAssembly(typeof(OverlayHost))]

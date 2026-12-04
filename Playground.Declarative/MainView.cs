@@ -1,4 +1,4 @@
-using MyApp.Components;
+using Playground.Declarative;
 using Nxa.Avalonia.Controls;
 
 namespace Playground.Declarative;
