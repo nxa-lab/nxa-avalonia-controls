@@ -11,6 +11,7 @@ namespace Playground.Declarative;
 
 public partial class OverlayClient() : ViewBase<OverlayClient.State>(new State())
 {
+    private OverlayController overlay;
     public partial class State : ObservableObject
     {
         [ObservableProperty]
@@ -22,8 +23,8 @@ public partial class OverlayClient() : ViewBase<OverlayClient.State>(new State()
         base.OnAttachedToLogicalTree(e);
         var intValue = this.FetchProvidedValue<int>();
         Console.WriteLine($"Provided Value = {intValue}");
-        var overlay = this.FetchProvidedValue<OverlayController>();
-        Console.WriteLine($"Overlay Controller is Null {overlay==null}");
+        this.overlay = this.FetchProvidedValue<OverlayController>();
+        Console.WriteLine($"Overlay Controller is Null {overlay == null}");
 
     }
     protected override void OnDetachedFromLogicalTree(LogicalTreeAttachmentEventArgs e)
@@ -38,11 +39,28 @@ public partial class OverlayClient() : ViewBase<OverlayClient.State>(new State()
             .Children(
                 new TextBlock()
                     .Text("OverlayClient"),
+
                 new TextBlock()
-                    .BindValue(TextBlock.TextProperty, new Binding(nameof(State.Value))
+                    .BindValue(
+                        TextBlock.TextProperty,
+                        new Binding(nameof(State.Value))
+                        {
+                            Source = vm,
+                            Mode = BindingMode.OneWay
+                        }),
+
+                new Button()
+                    .Content("Show overlay")
+                    .OnClick(async (_) =>
                     {
-                        Source = vm,
-                        Mode = BindingMode.OneWay
+                        await overlay!.Show(
+                            new Border()
+                                .Padding(20)
+                                .Child(
+                                    new TextBlock()
+                                        .Text("Hello from the overlay!")
+                                )
+                        );
                     })
             );
     }
