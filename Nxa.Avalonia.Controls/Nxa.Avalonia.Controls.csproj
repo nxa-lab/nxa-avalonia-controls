@@ -5,7 +5,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <PackageId>Nxa.Avalonia.Controls</PackageId>
-    <Version>0.0.4</Version>
+    <Version>0.0.5</Version>
     <Authors>nxa-lab</Authors>
     <Description>Reusable controls and overlay management utilities for Avalonia UI.</Description>
     <PackageTags>Avalonia;Controls;Overlay;Modal;UI</PackageTags>
